@@ -10,9 +10,19 @@
   --color-accent: #75e4ff;
   --color-terminal-line: #294053;
   --color-terminal-output: #a9f2c9;
+  --color-typo: #ff8590;
 }
 
 @layer base {
+  html {
+    background: var(--color-page);
+  }
+
+  body {
+    min-height: 100vh;
+    background-image: radial-gradient(ellipse at 75% 0%, #10253b, transparent 38rem);
+  }
+
   :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 4px;
@@ -21,67 +31,129 @@
 
 @layer components {
   .site-container {
-    @apply mx-auto w-full max-w-300 px-5 sm:px-8 lg:px-10;
+    @apply mx-auto w-full max-w-240 px-5 sm:px-8;
   }
 
   .brand-mark {
     @apply inline-grid size-8 place-items-center rounded-lg border border-accent/25 bg-accent/10 font-mono text-sm font-bold text-accent;
   }
 
-  .brand-mark-small {
-    @apply size-6 rounded-md text-xs;
+  .reset-button {
+    @apply inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-line bg-panel/70 px-3 text-xs font-medium text-muted transition-colors hover:border-accent/45 hover:text-ink sm:text-sm;
   }
 
-  .hero {
-    background: radial-gradient(ellipse at 78% 45%, #122b43 0%, transparent 65%);
+  .reset-button span {
+    @apply text-lg leading-none text-accent;
   }
 
-  .hero::before {
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    background-image:
-      linear-gradient(to right, #92c9ff18 1px, transparent 1px),
-      linear-gradient(to bottom, #92c9ff18 1px, transparent 1px);
-    background-size: 36px 36px;
-    mask-image: radial-gradient(ellipse at 79% 49%, black, transparent 69%);
-    content: '';
+  .target-panel {
+    @apply rounded-2xl border border-line bg-panel p-4 sm:px-6 sm:py-5;
   }
 
-  .hero-title {
-    font-size: clamp(3rem, 8vw, 5.25rem);
-    line-height: 0.99;
+  .target-input {
+    @apply h-11 rounded-lg border border-line bg-page px-3.5 font-mono text-base text-ink;
   }
 
-  .hero-accent {
-    color: var(--color-accent);
-    background: linear-gradient(112deg, #adf1ff 10%, #57c9ff 85%);
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+  .primary-button {
+    @apply inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg bg-accent px-3.5 text-sm font-bold text-page transition-colors hover:bg-cyan-200 sm:gap-3 sm:px-4;
   }
 
   .terminal {
+    @apply overflow-hidden rounded-2xl border border-terminal-line;
     background: #080f1b;
-    box-shadow: 0 24px 70px #02060d80;
+    box-shadow: 0 24px 70px #02060d65;
   }
 
-  .section-title {
-    @apply text-3xl font-bold tracking-[-0.045em] sm:text-4xl;
+  .practice-rows {
+    @apply max-h-85 overflow-auto p-2.5 sm:p-3.5;
+    scrollbar-color: var(--color-terminal-line) transparent;
   }
 
-  .example-icon {
-    @apply inline-grid size-9 place-items-center rounded-lg border border-accent/20 bg-accent/8 font-mono text-base font-semibold text-accent;
+  .practice-row {
+    @apply relative grid min-h-12 grid-cols-[2rem_minmax(0,1fr)] items-start gap-2 rounded-lg border border-b-line/60 border-transparent px-2.5 py-2.5 sm:min-h-13 sm:grid-cols-[2.5rem_minmax(0,1fr)] sm:gap-3 sm:px-3.5;
   }
 
-  .feature-card {
-    @apply rounded-xl border border-line bg-panel p-5;
+  .practice-row:last-child {
+    @apply border-b-transparent;
   }
 
-  .feature-card h3 {
-    @apply mt-4 text-base font-semibold;
+  .practice-row.is-active {
+    @apply cursor-text border-accent/30 bg-accent/8;
   }
 
-  .feature-card p {
-    @apply mt-2 text-sm leading-6 text-muted;
+  .practice-row.is-active::before {
+    @apply absolute inset-y-2.5 left-0 w-0.5 rounded-full bg-accent/45;
+    content: '';
+  }
+
+  .row-number {
+    @apply pt-1 text-right font-mono text-xs tracking-wide text-muted tabular-nums;
+  }
+
+  .is-active .row-number {
+    @apply text-accent;
+  }
+
+  .row-text {
+    @apply min-w-0 font-mono text-base leading-7 text-muted/75 sm:text-lg;
+    overflow-wrap: anywhere;
+    white-space: break-spaces;
+    unicode-bidi: plaintext;
+  }
+
+  .is-active .row-text {
+    @apply text-muted;
+  }
+
+  .row-text .typed {
+    @apply text-ink;
+  }
+
+  .row-text .typo {
+    @apply text-typo underline decoration-1 underline-offset-4;
+  }
+
+  .is-complete .row-text {
+    @apply text-terminal-output;
+  }
+
+  .practice-caret {
+    position: relative;
+  }
+
+  .practice-caret::after {
+    @apply pointer-events-none absolute w-0.5 rounded-full bg-accent opacity-55;
+    top: 0.05em;
+    height: 1.1em;
+    content: '';
+  }
+
+  #practice-input:focus ~ .practice-rows .practice-caret::after {
+    opacity: 1;
+    animation: caret-blink 1s step-end infinite;
+  }
+
+  .practice-footer {
+    @apply flex min-h-16 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-line bg-panel/60 px-4 py-3 sm:px-6;
+  }
+
+  .next-button {
+    @apply inline-flex min-h-8 cursor-pointer items-center gap-2.5 rounded-md text-xs font-medium text-muted transition-colors hover:text-ink;
+  }
+
+  kbd {
+    @apply inline-flex items-center gap-1.5 rounded-md border border-line bg-panel px-2 py-0.5 font-mono text-xs leading-5 text-ink;
+  }
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #practice-input:focus ~ .practice-rows .practice-caret::after {
+    animation: none;
   }
 }
