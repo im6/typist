@@ -9,7 +9,6 @@
   --color-muted: #a2b1c7;
   --color-accent: #75e4ff;
   --color-terminal-line: #294053;
-  --color-terminal-output: #a9f2c9;
   --color-typo: #ff8590;
 }
 
@@ -64,57 +63,30 @@
     box-shadow: 0 24px 70px #02060d65;
   }
 
-  .practice-rows {
-    @apply max-h-85 overflow-auto p-2.5 sm:p-3.5;
-    scrollbar-color: var(--color-terminal-line) transparent;
+  .practice-area {
+    @apply cursor-text bg-accent/5 px-4 py-5 sm:px-6 sm:py-7;
   }
 
-  .practice-row {
-    @apply relative grid min-h-12 grid-cols-[2rem_minmax(0,1fr)] items-start gap-2 rounded-lg border border-b-line/60 border-transparent px-2.5 py-2.5 sm:min-h-13 sm:grid-cols-[2.5rem_minmax(0,1fr)] sm:gap-3 sm:px-3.5;
+  .practice-index {
+    @apply mb-3 font-mono text-xl font-semibold text-accent tabular-nums sm:text-2xl;
   }
 
-  .practice-row:last-child {
-    @apply border-b-transparent;
-  }
-
-  .practice-row.is-active {
-    @apply cursor-text border-accent/30 bg-accent/8;
-  }
-
-  .practice-row.is-active::before {
-    @apply absolute inset-y-2.5 left-0 w-0.5 rounded-full bg-accent/45;
-    content: '';
-  }
-
-  .row-number {
-    @apply pt-1 text-right font-mono text-xs tracking-wide text-muted tabular-nums;
-  }
-
-  .is-active .row-number {
-    @apply text-accent;
-  }
-
-  .row-text {
-    @apply min-w-0 font-mono text-base leading-7 text-muted/75 sm:text-lg;
+  .practice-text {
+    @apply min-h-32 max-h-80 overflow-auto py-2 font-mono text-muted/70 sm:min-h-36;
+    font-size: clamp(2.5rem, 7.5vw, 5rem);
+    line-height: 1.35;
     overflow-wrap: anywhere;
+    scrollbar-color: var(--color-terminal-line) transparent;
     white-space: break-spaces;
     unicode-bidi: plaintext;
   }
 
-  .is-active .row-text {
-    @apply text-muted;
-  }
-
-  .row-text .typed {
+  .practice-text .typed {
     @apply text-ink;
   }
 
-  .row-text .typo {
+  .practice-text .typo {
     @apply text-typo underline decoration-1 underline-offset-4;
-  }
-
-  .is-complete .row-text {
-    @apply text-terminal-output;
   }
 
   .practice-caret {
@@ -128,7 +100,7 @@
     content: '';
   }
 
-  #practice-input:focus ~ .practice-rows .practice-caret::after {
+  #practice-input:focus ~ .practice-area .practice-caret::after {
     opacity: 1;
     animation: caret-blink 1s step-end infinite;
   }
@@ -153,7 +125,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #practice-input:focus ~ .practice-rows .practice-caret::after {
+  #practice-input:focus ~ .practice-area .practice-caret::after {
     animation: none;
   }
 }

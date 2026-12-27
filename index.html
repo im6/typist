@@ -44,12 +44,11 @@
       </form>
 
       <section class="terminal mt-5" aria-labelledby="practice-title">
-        <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-line px-4 py-4 sm:px-6">
+        <div class="border-b border-line px-4 py-4 sm:px-6">
           <h2 id="practice-title" class="flex items-center gap-2.5 text-sm font-semibold">
             <span class="size-2 rounded-full bg-accent" aria-hidden="true"></span>
-            Practice rows
+            Practice
           </h2>
-          <p id="completed-count" class="font-mono text-xs text-muted tabular-nums">0 lines completed</p>
         </div>
 
         <form id="practice-form" class="relative">
@@ -58,7 +57,7 @@
             class="sr-only"
             type="text"
             aria-label="Type the practice text"
-            aria-describedby="current-target practice-help"
+            aria-describedby="practice-line current-target practice-help"
             autocomplete="off"
             autocorrect="off"
             autocapitalize="off"
@@ -66,7 +65,10 @@
             enterkeyhint="next"
           />
           <p id="current-target" class="sr-only">Target: hello world</p>
-          <div id="practice-rows" class="practice-rows" aria-hidden="true"></div>
+          <div id="practice-area" class="practice-area">
+            <p id="practice-line" class="practice-index"><span class="sr-only">Line </span><span id="line-index">01</span></p>
+            <div id="practice-text" class="practice-text" aria-hidden="true"></div>
+          </div>
 
           <div class="practice-footer">
             <p id="practice-status" role="status" class="text-sm text-muted">Ready to type</p>

@@ -2,9 +2,10 @@ const targetForm = document.querySelector<HTMLFormElement>('#target-form')!
 const targetInput = document.querySelector<HTMLInputElement>('#target-text')!
 const practiceForm = document.querySelector<HTMLFormElement>('#practice-form')!
 const practiceInput = document.querySelector<HTMLInputElement>('#practice-input')!
-const practiceRows = document.querySelector<HTMLElement>('#practice-rows')!
+const practiceArea = document.querySelector<HTMLElement>('#practice-area')!
+const practiceText = document.querySelector<HTMLElement>('#practice-text')!
+const lineIndex = document.querySelector<HTMLElement>('#line-index')!
 const currentTarget = document.querySelector<HTMLElement>('#current-target')!
-const completedCount = document.querySelector<HTMLElement>('#completed-count')!
 const practiceStatus = document.querySelector<HTMLElement>('#practice-status')!
 const resetButton = document.querySelector<HTMLButtonElement>('#reset-practice')!
 
@@ -14,7 +15,6 @@ if (practiceTarget !== null) {
   targetInput.value = practiceTarget
 }
 
-const visibleRows = 5
 const segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' })
 
 function splitText(value: string) {
@@ -23,25 +23,7 @@ function splitText(value: string) {
 
 let target = targetInput.value
 let targetCharacters = splitText(target)
-let completedLines = 0
-let activeRow: HTMLElement
-let activeText: HTMLElement
-
-function createRow(number: number) {
-  const row = document.createElement('div')
-  row.className = 'practice-row'
-
-  const label = document.createElement('span')
-  label.className = 'row-number'
-  label.textContent = String(number).padStart(2, '0')
-
-  const text = document.createElement('span')
-  text.className = 'row-text'
-  text.textContent = target
-
-  row.append(label, text)
-  return row
-}
+let lineNumber = 1
 
 function setStatus(message: string) {
   if (practiceStatus.textContent !== message) {
@@ -49,7 +31,7 @@ function setStatus(message: string) {
   }
 }
 
-function renderActiveRow(updateStatus = false) {
+function renderPracticeText(updateStatus = false) {
   const value = practiceInput.value
   const typedCharacters = splitText(value)
   const caretOffset = practiceInput.selectionEnd ?? value.length
@@ -78,7 +60,7 @@ function renderActiveRow(updateStatus = false) {
   }
 
   content.append(targetCharacters.slice(typedCharacters.length).join(''))
-  activeText.replaceChildren(content)
+  practiceText.replaceChildren(content)
 
   if (updateStatus) {
     if (value === target) {
@@ -91,31 +73,25 @@ function renderActiveRow(updateStatus = false) {
   }
 
   const caretBounds = caret.getBoundingClientRect()
-  const rowsBounds = practiceRows.getBoundingClientRect()
-  if (caretBounds.bottom + 12 > rowsBounds.bottom) {
-    practiceRows.scrollTop += caretBounds.bottom + 12 - rowsBounds.bottom
-  } else if (caretBounds.top - 12 < rowsBounds.top) {
-    practiceRows.scrollTop += caretBounds.top - 12 - rowsBounds.top
+  const textBounds = practiceText.getBoundingClientRect()
+  if (caretBounds.bottom + 12 > textBounds.bottom) {
+    practiceText.scrollTop += caretBounds.bottom + 12 - textBounds.bottom
+  } else if (caretBounds.top - 12 < textBounds.top) {
+    practiceText.scrollTop += caretBounds.top - 12 - textBounds.top
   }
 }
 
-function activateRow(row: HTMLElement) {
-  activeRow = row
-  activeText = row.querySelector<HTMLElement>('.row-text')!
-  activeRow.classList.add('is-active')
+function startLine() {
+  lineIndex.textContent = String(lineNumber).padStart(2, '0')
   practiceInput.value = ''
-  renderActiveRow(true)
+  practiceText.scrollTop = 0
+  renderPracticeText(true)
 }
 
 function resetPractice() {
-  completedLines = 0
-  completedCount.textContent = '0 lines completed'
+  lineNumber = 1
   currentTarget.textContent = `Target: ${target}`
-  practiceRows.replaceChildren(
-    ...Array.from({ length: visibleRows }, (_, index) => createRow(index + 1)),
-  )
-  practiceRows.scrollTop = 0
-  activateRow(practiceRows.firstElementChild as HTMLElement)
+  startLine()
 }
 
 function focusPractice() {
@@ -137,11 +113,11 @@ resetButton.addEventListener('click', () => {
   focusPractice()
 })
 
-practiceRows.addEventListener('click', focusPractice)
-practiceInput.addEventListener('input', () => renderActiveRow(true))
+practiceArea.addEventListener('click', focusPractice)
+practiceInput.addEventListener('input', () => renderPracticeText(true))
 document.addEventListener('selectionchange', () => {
   if (document.activeElement === practiceInput) {
-    renderActiveRow()
+    renderPracticeText()
   }
 })
 
@@ -154,12 +130,8 @@ practiceForm.addEventListener('submit', (event) => {
     return
   }
 
-  activeRow.classList.replace('is-active', 'is-complete')
-  activeText.textContent = target
-  completedLines += 1
-  completedCount.textContent = `${completedLines} ${completedLines === 1 ? 'line' : 'lines'} completed`
-  practiceRows.append(createRow(completedLines + visibleRows))
-  activateRow(activeRow.nextElementSibling as HTMLElement)
+  lineNumber += 1
+  startLine()
 })
 
 resetPractice()
