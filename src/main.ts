@@ -8,6 +8,12 @@ const completedCount = document.querySelector<HTMLElement>('#completed-count')!
 const practiceStatus = document.querySelector<HTMLElement>('#practice-status')!
 const resetButton = document.querySelector<HTMLButtonElement>('#reset-practice')!
 
+const practiceTarget = new URLSearchParams(window.location.search).get('practice')
+
+if (practiceTarget !== null) {
+  targetInput.value = practiceTarget
+}
+
 const visibleRows = 5
 const segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' })
 
