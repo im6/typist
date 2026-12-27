@@ -38,7 +38,7 @@
   }
 
   .reset-button {
-    @apply inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-line bg-panel/70 px-3 text-xs font-medium text-muted transition-colors hover:border-accent/45 hover:text-ink sm:text-sm;
+    @apply inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-line bg-panel/70 px-3 text-xs font-medium text-muted transition-colors hover:border-accent/45 hover:text-ink sm:text-sm;
   }
 
   .reset-button span {

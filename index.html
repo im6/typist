@@ -13,14 +13,11 @@
   </head>
   <body class="bg-page font-sans text-ink antialiased">
     <header class="border-b border-line">
-      <div class="site-container flex h-17 items-center justify-between gap-4">
+      <div class="site-container flex h-17 items-center">
         <div class="flex items-center gap-3 text-lg font-semibold tracking-tight">
           <span class="brand-mark" aria-hidden="true">&gt;_</span>
           Typist
         </div>
-        <button id="reset-practice" type="button" class="reset-button">
-          <span aria-hidden="true">↺</span> Reset practice
-        </button>
       </div>
     </header>
 
@@ -30,7 +27,7 @@
         <div class="mt-2.5 flex flex-wrap gap-2.5">
           <input
             id="target-text"
-            class="target-input min-w-0 flex-1"
+            class="target-input min-w-0 flex-[1_1_12rem]"
             type="text"
             value="hello world"
             required
@@ -39,7 +36,12 @@
             autocapitalize="off"
             spellcheck="false"
           />
-          <button type="submit" class="primary-button">Set target <span aria-hidden="true">→</span></button>
+          <div class="flex flex-wrap gap-2.5">
+            <button type="submit" class="primary-button">Set target <span aria-hidden="true">→</span></button>
+            <button id="reset-practice" type="button" class="reset-button">
+              <span aria-hidden="true">↺</span> Reset practice
+            </button>
+          </div>
         </div>
       </form>
 
